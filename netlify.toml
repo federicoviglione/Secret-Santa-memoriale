@@ -1,0 +1,10 @@
+[build]
+publish = "."
+
+[functions]
+directory = "."
+
+[[redirects]]
+from = "/api/santa"
+to = "/.netlify/functions/santa"
+status = 200
