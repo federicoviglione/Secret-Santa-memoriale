@@ -25,3 +25,8 @@ Il sito è online su un indirizzo `qualcosa.netlify.app`: quello è il link da m
 
 Aprire `index.html` con un doppio clic mostra la grafica, ma il cappello non si
 condivide: serve il sito online.
+
+## Anteprima
+
+Il sito vero sta nel ramo `anteprima` e si vede nelle anteprime di Netlify (gratis).
+Il ramo `main` non si pubblica: la sua build si ferma apposta, così non consuma crediti.
