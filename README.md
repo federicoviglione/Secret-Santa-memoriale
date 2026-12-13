@@ -1,19 +1,17 @@
 # Il cappello di Natale, sito
 
-Secret Santa in un solo file (`index.html`) più una funzione che tiene i cappelli
-condivisi fra i telefoni.
+Secret Santa in un solo file (`index.html`) più una funzione che tiene il cappello
+condiviso fra i telefoni.
 
 ## Come sta in piedi
 
-- `index.html`: tutta la pagina, con il cappello.
-- `santa.mjs`: legge e scrive i cappelli. La pagina la chiama su `/api/santa`.
-- I dati stanno in Netlify Blobs, l'archivio incluso nel piano, nell'archivio `cappelli`:
-  un documento per cappello, scritto solo se nessuno l'ha cambiato nel frattempo.
-- Nessuna password: ogni telefono crea da solo una chiave segreta e la manda con ogni richiesta.
-  Chi crea il cappello è l'organizzatore: solo lui lo chiude e lo riapre.
-- Alla chiusura il server abbina i nomi (nessuno pesca sé stesso) e a ogni telefono
-  manda solo il nome che ha pescato lui.
-- Per cambiare telefono o browser: "Copia il tuo link personale".
+- `index.html`: tutta la pagina: il cappello, il campo per i nomi e il tasto Pesca.
+- `santa.mjs`: legge e scrive il cappello. La pagina la chiama su `/api/santa`.
+- I dati stanno in Netlify Blobs, nell'archivio `cappello`: un solo cappello per il sito.
+- Si scrivono i nomi (anche tutti da un telefono solo, anche separati da virgole).
+  Chi pesca tocca il suo nome: alla prima pesca il server abbina tutti i nomi
+  (nessuno pesca sé stesso) e da lì non si aggiungono più nomi.
+- Ogni telefono ricorda il nome che ha pescato.
 
 ## Pubblicare
 
@@ -21,8 +19,7 @@ condivisi fra i telefoni.
 2. Build command: lascialo vuoto. Publish directory: `.`
 3. Deploy.
 
-Il sito è online su un indirizzo `qualcosa.netlify.app`: da lì si crea il cappello
-e si manda il suo link agli amici.
+Il sito è online su un indirizzo `qualcosa.netlify.app`: quello è il link da mandare agli amici.
 
 ## Provare in locale
 

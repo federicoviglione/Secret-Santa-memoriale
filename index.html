@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Il cappello di Natale · Secret Santa</title>
-<meta name="description" content="Mettete i vostri nomi nel cappello e pescate il vostro Secret Santa, ognuno dal suo telefono.">
+<meta name="description" content="Mettete i nomi nel cappello e pescate il vostro Secret Santa.">
 <meta name="theme-color" content="#0d1424">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,193 +14,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d1424;
-    --panel:#16203a;
-    --panel-2:#1e2a4a;
-    --line:#2c3b63;
-    --text:#f2f4fa;
-    --muted:#9aa6c4;
-    --red:#ff5a64;
-    --red-deep:#d92b3a;
-    --green:#4be08f;
-    --gold:#ffd166;
-    --accent:#f4f6ff;
-    --paper:#f3e7d4;
-    --radius:12px;
+    --bg:#0d1424; --panel:#16203a; --panel-2:#1e2a4a; --line:#2c3b63;
+    --text:#f2f4fa; --muted:#9aa6c4; --red:#ff5a64; --red-deep:#d92b3a;
+    --green:#4be08f; --gold:#ffd166; --accent:#f4f6ff; --paper:#f3e7d4;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  *{-webkit-tap-highlight-color:transparent}
-  html,body{min-height:100%}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   button{touch-action:manipulation}
   body{
     background:
       radial-gradient(800px 400px at 15% -5%, rgba(75,224,143,.10), transparent 60%),
       radial-gradient(800px 400px at 85% -5%, rgba(255,90,100,.13), transparent 60%),
       var(--bg);
-    color:var(--text);
-    font-family:'Space Grotesk',system-ui,sans-serif;
-    display:flex;flex-direction:column;align-items:center;
-    padding:26px 14px calc(40px + env(safe-area-inset-bottom, 0px));
-    overflow-x:hidden;
+    color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:26px 14px calc(40px + env(safe-area-inset-bottom, 0px));overflow-x:hidden;
   }
-  main,header,footer{width:min(520px,100%);position:relative;z-index:1}
+  header,main{width:min(520px,100%);position:relative;z-index:1}
 
-  /* ---------- neve ---------- */
+  /* neve */
   .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .flake{
-    position:absolute;top:-12px;border-radius:50%;background:#fff;
-    animation:fall linear infinite;will-change:transform;
-  }
-  @keyframes fall{
-    0%  {transform:translate3d(0,-2vh,0)}
-    50% {transform:translate3d(18px,52vh,0)}
-    100%{transform:translate3d(-6px,106vh,0)}
-  }
+  .flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite;will-change:transform}
+  @keyframes fall{0%{transform:translate3d(0,-2vh,0)}50%{transform:translate3d(18px,52vh,0)}100%{transform:translate3d(-6px,106vh,0)}}
 
-  /* ---------- testata ---------- */
-  header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
   h1{
     font-family:'Bungee','Space Grotesk',system-ui,sans-serif;font-weight:400;
-    font-size:clamp(22px,6.4vw,34px);line-height:1.05;letter-spacing:.02em;
-    flex:1 1 auto;min-width:0;cursor:pointer;
+    font-size:clamp(24px,7vw,36px);line-height:1.05;letter-spacing:.02em;margin-bottom:16px;text-align:center;
   }
-  h1 .w1{color:var(--red)}
-  h1 .w2{color:var(--green)}
-  h1 .ver{
-    display:inline-block;font-family:'Space Grotesk',monospace;font-size:.4em;
-    background:var(--panel-2);border:1px solid var(--line);border-radius:6px;
-    padding:2px 8px;vertical-align:middle;margin-left:6px;color:var(--gold);
-    letter-spacing:.1em;white-space:nowrap;
-  }
+  h1 .w1{color:var(--red)} h1 .w2{color:var(--green)}
 
-  .sec-title{
-    font-family:'Bungee','Space Grotesk',system-ui,sans-serif;font-size:15px;color:var(--muted);
-    letter-spacing:.1em;margin:22px 0 12px;display:flex;align-items:center;gap:12px;
-  }
-  .sec-title::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
   .card{
-    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:16px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 16px;display:flex;flex-direction:column;align-items:center;
   }
-  .card p{line-height:1.45;color:var(--text)}
-  .hint{font-size:14px;color:var(--muted);line-height:1.45}
+  .hint{font-size:14px;color:var(--muted);line-height:1.45;text-align:center}
   [hidden]{display:none !important}
 
-  /* ---------- pulsanti ----------
-     .btn          primario: l'azione che porta avanti, al massimo uno per schermata
-     .btn.ghost    secondario
-     .btn.quiet    discreto
-     .btn.danger   pericoloso */
   .btn{
     border:1.5px solid transparent;border-radius:10px;cursor:pointer;
     font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
-    padding:13px 22px;transition:transform .1s, filter .15s, background .15s, border-color .15s;
-    letter-spacing:.04em;color:#fff;background:var(--red-deep);
+    padding:13px 18px;letter-spacing:.04em;color:#fff;background:var(--red-deep);
+    transition:transform .1s, filter .15s;
   }
-  .btn:hover{filter:brightness(1.08)}
   .btn:active{transform:scale(.97)}
   .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .btn.ghost{background:transparent;color:var(--text);border-color:#7d8bb3}
-  .btn.ghost:hover{border-color:var(--accent);filter:none}
-  .btn.quiet{background:transparent;color:var(--muted);border-color:transparent;font-weight:600;padding-left:12px;padding-right:12px}
-  .btn.quiet:hover{color:var(--text);filter:none}
-  .btn.danger{background:transparent;color:#ff8a9c;border-color:#e33d4f}
-  .btn.danger:hover{background:#e33d4f;color:#fff;filter:none}
-  .btn.big{width:100%;padding:16px 22px;font-size:17px;border-radius:99px;
-    text-transform:uppercase;letter-spacing:.08em;box-shadow:0 8px 22px rgba(217,43,58,.35)}
   .btn:disabled{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
-  .btn.small{padding:8px 12px;font-size:13px}
+  .btn.ghost{background:transparent;color:var(--text);border-color:#7d8bb3}
+  .btn.quiet{background:transparent;color:var(--muted);font-weight:600}
+  .btn.big{width:100%;padding:16px 22px;font-size:18px;border-radius:99px;
+    text-transform:uppercase;letter-spacing:.1em;box-shadow:0 8px 22px rgba(217,43,58,.35)}
 
   input[type=text]{
-    flex:1;padding:13px 15px;border-radius:10px;min-width:0;
+    flex:1;min-width:0;padding:13px 15px;border-radius:10px;
     border:1px solid var(--line);background:var(--panel-2);color:var(--text);
     font-family:'Space Grotesk',sans-serif;font-size:16px;outline:none;
   }
   input[type=text]::placeholder{color:#7f8bab}
   input[type=text]:focus{border-color:var(--accent)}
 
-  /* ---------- cappello ---------- */
-  .hat-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px}
+  /* cappello */
   .scene{position:relative;width:min(300px,86vw);height:220px;margin:4px 0}
   .hat{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .hat-invite{
-    text-align:center;color:#c3cbe2;font-size:15px;line-height:1.35;
-    margin:2px 0 6px;min-height:21px;transition:opacity .4s;
-  }
+  .hat-invite{text-align:center;color:#c3cbe2;font-size:15px;line-height:1.35;margin:2px 0 6px;min-height:21px;transition:opacity .4s}
   .hat-invite.hush{opacity:0}
-  .count-badge{
-    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-    font-size:13px;color:var(--muted);letter-spacing:.06em;white-space:nowrap;
+  .count-badge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:13px;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+  .count-badge b{color:var(--accent)}
+  .controls{display:flex;flex-direction:column;gap:12px;width:min(420px,100%);margin-top:12px}
+  .add-row{display:flex;gap:8px;width:100%}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;max-width:100%;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:99px;padding:6px 8px 6px 12px;font-size:15px;
   }
-  .count-badge b{color:var(--accent);font-weight:700}
-  .controls{display:flex;flex-direction:column;gap:10px;width:min(420px,100%);margin-top:10px}
-  .add-row{display:flex;gap:8px;width:100%;min-width:0}
-  .add-row .btn{flex:0 0 auto;white-space:nowrap;padding:13px 16px}
-  .me-line{text-align:center;font-size:15px;line-height:1.45}
-  .me-line b{font-family:'Caveat',cursive;font-size:24px;color:var(--gold);font-weight:600}
-  .row-center{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-  .steps{list-style:none;display:flex;flex-direction:column;gap:6px;margin:2px 0 4px;counter-reset:s}
-  .steps li{counter-increment:s;display:flex;gap:10px;align-items:baseline;font-size:14px;color:#c3cbe2;line-height:1.4}
-  .steps li::before{content:counter(s);font-family:'Bungee',sans-serif;color:var(--gold);font-size:14px;flex:0 0 auto}
+  .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip button{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:19px;line-height:1;padding:0 4px}
 
   /* biglietto con il nome pescato */
-  .reveal{
-    display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
-  }
+  .reveal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
   .reveal .lbl{font-size:13px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
   .biglietto{
     background:var(--paper);color:#7a1020;border-radius:4px;
-    font-family:'Caveat','Space Grotesk',cursive;font-weight:600;font-size:34px;line-height:1.1;
-    padding:12px 22px;min-width:180px;max-width:100%;overflow-wrap:anywhere;
+    font-family:'Caveat','Space Grotesk',cursive;font-weight:600;font-size:36px;line-height:1.1;
+    padding:12px 24px;min-width:180px;max-width:100%;overflow-wrap:anywhere;
     box-shadow:0 8px 22px rgba(0,0,0,.5);transform:rotate(-2deg);
     background-image:linear-gradient(180deg, transparent 49%, rgba(0,0,0,.07) 50%, transparent 51%);
   }
-  .biglietto.coperto{color:transparent;text-shadow:0 0 14px rgba(122,16,32,.55);user-select:none}
 
-  /* ---------- nomi ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;max-width:100%;
-    background:var(--panel-2);border:1px solid var(--line);border-radius:99px;
-    padding:6px 12px;font-size:15px;
-  }
-  .chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .chip.mine{border-color:var(--gold);color:var(--gold)}
-  .chip .ok{color:var(--green);font-weight:700}
-  .chip .x{
-    border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;
-    padding:0 0 0 2px;margin-right:-4px;
-  }
-  .chip .x:hover{color:#ff8a9c}
-
-  /* ---------- link ---------- */
-  .link-box{
-    display:block;width:100%;margin:10px 0;padding:11px 13px;border-radius:10px;
-    background:var(--panel-2);border:1px dashed var(--line);color:var(--gold);
-    font-family:'Space Grotesk',monospace;font-size:14px;overflow-wrap:anywhere;user-select:all;
-  }
-  footer{margin-top:26px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
-  footer .hint{font-size:13px}
-  .linklike{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;
-    font-family:inherit;font-size:13px;padding:4px}
-  .linklike:hover{color:var(--text)}
-
-  /* ---------- finestre ---------- */
-  .overlay{
-    position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.72);
-    display:flex;align-items:center;justify-content:center;padding:18px;
-    animation:fadeIn .18s ease-out;
-  }
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .modal{
-    width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6);max-height:90vh;overflow:auto;
-  }
-  .modal h3{font-family:'Bungee',sans-serif;font-weight:400;font-size:19px;margin-bottom:12px;line-height:1.2}
-  .modal p{line-height:1.45;margin-bottom:12px}
-  .modal .chips{margin:4px 0 14px}
-  .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
-  .modal .reveal{margin:8px 0 16px}
+  /* finestra "chi sei?" */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.75);display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;max-height:88vh;overflow:auto}
+  .modal h3{font-family:'Bungee',sans-serif;font-weight:400;font-size:20px;margin-bottom:6px}
+  .modal .hint{text-align:left;margin-bottom:14px}
+  .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+  .who .btn{background:var(--panel-2);border-color:var(--line);font-weight:500;letter-spacing:0;text-align:center;overflow-wrap:anywhere}
+  .who .btn:disabled{filter:none;opacity:.4;text-decoration:line-through}
+  .modal-actions{display:flex;justify-content:flex-end}
 
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));z-index:60;
@@ -210,23 +118,16 @@
     box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .25s, transform .25s;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  @media (prefers-reduced-motion: reduce){
-    .snow{display:none}
-    .overlay{animation:none}
-  }
+  @media (prefers-reduced-motion: reduce){ .snow{display:none} }
 </style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 
-<header>
-  <h1 id="title" title="Torna all'inizio"><span class="w1">Il cappello</span> <span class="w2">di Natale</span><span class="ver">SECRET SANTA</span></h1>
-</header>
+<header><h1><span class="w1">Il cappello</span> <span class="w2">di Natale</span></h1></header>
 
 <main>
-  <!-- ============ CAPPELLO ============ -->
-  <section class="card hat-wrap">
+  <section class="card">
     <p class="hat-invite" id="hatInvite">&nbsp;</p>
     <div class="scene" id="scene">
       <svg class="hat" viewBox="0 -6 340 268" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -344,36 +245,22 @@
       </svg>
       <div class="count-badge" id="countBadge">&nbsp;</div>
     </div>
-    <div class="controls" id="controls"></div>
-  </section>
-
-  <!-- ============ ORGANIZZATORE ============ -->
-  <div id="orgSection" hidden>
-    <div class="sec-title">Organizzatore</div>
-    <div class="card" id="orgCard"></div>
-  </div>
-
-  <!-- ============ NOMI ============ -->
-  <div id="peopleSection" hidden>
-    <div class="sec-title">Nel cappello</div>
-    <div class="card"><div class="chips" id="chips"></div></div>
-  </div>
-
-  <!-- ============ INVITO ============ -->
-  <div id="shareSection" hidden>
-    <div class="sec-title">Invita gli amici</div>
-    <div class="card">
-      <p class="hint" id="shareText">Manda questo link nel gruppo: ognuno mette il suo nome dal suo telefono.</p>
-      <div class="link-box" id="shareLink"></div>
-      <div class="row-center">
-        <button class="btn ghost" id="shareBtn" hidden>Condividi</button>
-        <button class="btn ghost" id="copyBtn">Copia il link</button>
+    <div class="controls">
+      <!-- nomi: si scrivono uno alla volta, anche tutti dallo stesso telefono -->
+      <div class="add-row" id="addRow">
+        <input type="text" id="nameInput" maxlength="200" placeholder="Scrivi un nome" autocomplete="off" enterkeyhint="enter">
+        <button class="btn" id="addBtn">Aggiungi</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <!-- pesca -->
+      <button class="btn big" id="drawBtn">🎁 Pesca</button>
+      <div class="reveal" id="reveal" hidden>
+        <span class="lbl">Farai il regalo a</span>
+        <div class="biglietto" id="destName"></div>
       </div>
     </div>
-  </div>
+  </section>
 </main>
-
-<footer id="footer"></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -384,77 +271,29 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&l
 const NS = 'http://www.w3.org/2000/svg';
 const CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ============ chiave di questo telefono ============
-   Nessuna password: ogni telefono crea una chiave segreta e la manda con ogni richiesta.
-   Una chiave per cappello; il "link personale" la porta su un altro telefono o browser. */
-const ALFA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-function nuovaChiave(){
-  const r = crypto.getRandomValues(new Uint8Array(32));
-  return [...r].map(x => ALFA[x % ALFA.length]).join('');
-}
-const memoria = {};
-function leggi(k){ try{ return localStorage.getItem(k); }catch(e){ return memoria[k] || null; } }
-function scrivi(k, v){ try{ localStorage.setItem(k, v); }catch(e){ memoria[k] = v; } }
-
-function chiaveTelefono(){
-  let k = leggi('santa-telefono');
-  if(!k){ k = nuovaChiave(); scrivi('santa-telefono', k); }
-  return k;
-}
-function chiaveDi(c){
-  let k = leggi('santa-chiave:' + c);
-  if(!k){ k = chiaveTelefono(); scrivi('santa-chiave:' + c, k); }
-  return k;
-}
-
-let CODE = (new URLSearchParams(location.search).get('c') || '').toUpperCase().trim() || null;
-(function(){
-  const m = location.hash.match(/k=([A-Za-z0-9_-]{20,100})/);
-  if(m && CODE) scrivi('santa-chiave:' + CODE, m[1]);
-  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
-})();
-
-const linkCappello = () => location.origin + location.pathname + '?c=' + CODE;
-const linkPersonale = () => linkCappello() + '#k=' + chiaveDi(CODE);
+/* questo telefono ricorda chi ha pescato e cosa */
+function leggiMio(){ try{ return JSON.parse(localStorage.getItem('santa-mio') || 'null'); }catch(e){ return null; } }
+function salvaMio(v){ try{ localStorage.setItem('santa-mio', JSON.stringify(v)); }catch(e){} }
 
 /* ============ server ============ */
-async function api(metodo, corpo, chiave){
-  const opt = { method: metodo, headers: { 'x-santa-key': chiave || chiaveDi(CODE) } };
-  let url = '/api/santa';
-  if(metodo === 'GET') url += '?c=' + encodeURIComponent(CODE);
-  else { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(corpo); }
-  if(location.protocol === 'file:') throw new Error('Aperto così, dal file, il cappello non si condivide: serve il sito online.');
+async function api(metodo, corpo){
+  const opt = { method: metodo, headers: {} };
+  if(corpo){ opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(corpo); }
   let res;
-  try{ res = await fetch(url, opt); }catch(e){ throw new Error('Nessuna connessione: riprova tra poco.'); }
+  try{ res = await fetch('/api/santa', opt); }catch(e){ throw new Error('Nessuna connessione: riprova tra poco.'); }
   let data = null;
   try{ data = await res.json(); }catch(e){}
-  if(!res.ok || !data || data.errore){
-    const err = new Error((data && data.errore) || 'Qualcosa è andato storto: riprova.');
-    err.status = res.status;
-    throw err;
-  }
+  if(!res.ok || !data || data.errore) throw new Error((data && data.errore) || 'Qualcosa è andato storto: riprova.');
   return data;
 }
 
-/* ============ stato della pagina ============ */
-let V = null;              // l'ultima vista del cappello mandata dal server
-let STATO = 'carico';      // carico · home · cappello · sparito
-let busy = false;          // un'azione è in corso
-let animando = false;      // un biglietto sta uscendo: la pagina non si ridisegna sotto
-let mostraNome = false;    // il nome pescato è scoperto
-let conosciuti = null;     // id dei nomi già visti, per far cadere nel cappello quelli nuovi
-
 /* ============ animazioni del cappello ============
-   Vivono dentro il disegno (#hatFx), tagliate dal bordo della bocca,
-   così i biglietti entrano ed escono davvero dall'apertura */
-function misuraBiglietto(nome){
-  const n = [...nome].length;
+   I biglietti vivono dentro il disegno (#hatFx), tagliati dal bordo della bocca,
+   così entrano ed escono davvero dall'apertura */
+function bigliettoSvg(nome, piega){
+  const n = [...(nome || '')].length;
   const w = Math.min(150, Math.max(76, 22 + n * 10));
   const fit = n * 10 > w - 14 ? ` textLength="${w - 14}" lengthAdjust="spacingAndGlyphs"` : '';
-  return { w, fit };
-}
-function bigliettoSvg(nome, piega){
-  const { w, fit } = misuraBiglietto(nome || '');
   return `<rect x="${-w / 2}" y="-22" width="${w}" height="44" rx="3" fill="#f3e7d4" stroke="#b9a383" stroke-width=".8"/>
     <path d="M${-w / 2} 0 H${w / 2}" stroke="#c9b597" stroke-width=".7" opacity="${piega}"/>` +
     (nome ? `<text x="0" y="7" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="600" fill="#7a1020"${fit}>${escapeHtml(nome)}</text>` : '');
@@ -473,60 +312,41 @@ function hatDrop(nome){
   g.innerHTML = bigliettoSvg(nome, .7);
   $('hatFx').appendChild(g);
   if(!g.animate){ g.remove(); return; }
-  const k = (x, y, r, s, o, off) => ({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,
-                                      opacity:o, offset:off, easing:'ease-in-out'});
+  const k = (x, y, r, s, o, off) => ({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`, opacity:o, offset:off, easing:'ease-in-out'});
   const a = g.animate([
-    k(172, -150, -14, 1,   0, 0),
-    k(150, -128,  16, 1,   1, .09),
-    k(196,  -96, -18, 1,   1, .23),
-    k(146,  -62,  16, 1,   1, .37),
-    k(192,  -28, -14, 1,   1, .51),
-    k(154,    6,  11, .95, 1, .65),
-    k(184,   38,  -7, .9,  1, .77),
-    k(166,   64,   3, .85, 1, .87),
-    k(170,  128,   0, .76, 1, 1)
+    k(172, -150, -14, 1, 0, 0), k(150, -128, 16, 1, 1, .09), k(196, -96, -18, 1, 1, .23),
+    k(146, -62, 16, 1, 1, .37), k(192, -28, -14, 1, 1, .51), k(154, 6, 11, .95, 1, .65),
+    k(184, 38, -7, .9, 1, .77), k(166, 64, 3, .85, 1, .87), k(170, 128, 0, .76, 1, 1)
   ], {duration:2400, fill:'forwards'});
   a.onfinish = () => { g.remove(); hatGulp(); };
 }
 /* il nome pescato esce piano dalla bocca, ancora piegato, poi si apre e si legge */
 const RISE_MS = 2800, RISE_READ = 900;
-const riseTotal = () => CALM ? 0 : RISE_MS + RISE_READ;
 function hatRise(nome){
   if(CALM || !$('hatFx')) return;
   hatGulp();
   $('hatInvite').classList.add('hush');
-  const g = document.createElementNS(NS, 'g');
-  const inner = document.createElementNS(NS, 'g');
+  const g = document.createElementNS(NS, 'g'), inner = document.createElementNS(NS, 'g');
   inner.innerHTML = bigliettoSvg(nome, .6);
   g.appendChild(inner);
   $('hatFx').appendChild(g);
   if(!g.animate){ g.remove(); return; }
   const opt = {duration:RISE_MS, fill:'both'};
-  const big = 1.35;
   g.animate([
     {transform:'translate(170px,128px) rotate(0deg) scale(.8)', easing:'cubic-bezier(.3,.1,.3,1)'},
     {transform:'translate(170px,40px) rotate(4deg) scale(.88)', offset:.3, easing:'ease-out'},
     {transform:'translate(170px,-14px) rotate(-4deg) scale(1)', offset:.48, easing:'ease-in-out'},
-    {transform:`translate(170px,-22px) rotate(0deg) scale(${big * .97})`, offset:.78, easing:'ease-in-out'},
-    {transform:`translate(170px,-26px) rotate(0deg) scale(${big})`}
+    {transform:'translate(170px,-22px) rotate(0deg) scale(1.31)', offset:.78, easing:'ease-in-out'},
+    {transform:'translate(170px,-26px) rotate(0deg) scale(1.35)'}
   ], opt);
-  // piegato in salita; si apre quando è fuori dal cappello, con un piccolo rimbalzo
   inner.animate([
-    {transform:'scaleY(.32)'},
-    {transform:'scaleY(.32)', offset:.48, easing:'cubic-bezier(.3,1.4,.5,1)'},
-    {transform:'scaleY(1.08)', offset:.68},
-    {transform:'scaleY(1)', offset:.78},
-    {transform:'scaleY(1)'}
+    {transform:'scaleY(.32)'}, {transform:'scaleY(.32)', offset:.48, easing:'cubic-bezier(.3,1.4,.5,1)'},
+    {transform:'scaleY(1.08)', offset:.68}, {transform:'scaleY(1)', offset:.78}, {transform:'scaleY(1)'}
   ], opt);
-  // il nome compare solo a foglio aperto
   const t = inner.querySelector('text');
   if(t) t.animate([{opacity:0}, {opacity:0, offset:.6}, {opacity:1, offset:.74}, {opacity:1}], opt);
 }
-function clearHatFx(){
-  const fx = $('hatFx'); if(fx) fx.innerHTML = '';
-  $('hatInvite').classList.remove('hush');
-}
-/* mentre il server risponde, il cappello freme */
+function clearHatFx(){ $('hatFx').innerHTML = ''; $('hatInvite').classList.remove('hush'); }
 function hatRumble(on){
   const h = document.querySelector('#scene svg.hat');
   if(!h || CALM || !h.animate) return;
@@ -538,7 +358,7 @@ function hatRumble(on){
   }
 }
 
-/* ============ finestre e avvisi ============ */
+/* ============ avvisi e finestre ============ */
 let toastTimer = null;
 function toast(msg){
   const t = $('toast');
@@ -547,387 +367,136 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
 }
-function openModal(html){
+function closeModal(){ const o = $('overlay'); if(o) o.remove(); }
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ============ disegno della pagina ============ */
+let V = null;            // nomi e stato, come li manda il server
+let busy = false, animando = false;
+let conosciuti = null;   // id già visti: quelli nuovi, scritti da altri telefoni, cadono nel cappello
+
+function render(){
+  if(animando || !V) return;
+  const mio = leggiMio();
+  const n = V.nomi.length, pescati = V.nomi.filter(x => x.pescato).length;
+  $('countBadge').innerHTML = V.chiuso
+    ? `hanno pescato: <b>${pescati}</b> su <b>${n}</b>`
+    : `nomi nel cappello: <b>${n}</b>`;
+  $('hatInvite').textContent = mio ? 'Hai pescato il tuo Secret Santa'
+    : V.chiuso ? 'Tocca a te: pesca!' : 'Metti i nomi nel cappello';
+
+  $('addRow').hidden = V.chiuso;
+  const chips = $('chips');
+  chips.hidden = V.chiuso;
+  if(!V.chiuso){
+    chips.innerHTML = V.nomi.map(x =>
+      `<span class="chip"><span>${escapeHtml(x.nome)}</span><button data-id="${escapeHtml(x.id)}" aria-label="Togli ${escapeHtml(x.nome)}">×</button></span>`).join('');
+    chips.querySelectorAll('button').forEach(b => b.onclick = () => togli(b.dataset.id));
+  }
+  $('drawBtn').hidden = !!mio;
+  $('drawBtn').disabled = n < 3 || busy;
+  $('reveal').hidden = !mio;
+  if(mio) $('destName').textContent = mio.destinatario;
+}
+
+function aggiorna(v){
+  if(conosciuti){
+    const nuovi = v.nomi.filter(x => !conosciuti.has(x.id)).slice(0, 6);
+    nuovi.forEach((x, i) => setTimeout(() => hatDrop(x.nome), i * 600));
+  }
+  conosciuti = new Set(v.nomi.map(x => x.id));
+  // se il cappello è stato svuotato, questo telefono dimentica la vecchia pesca
+  const mio = leggiMio();
+  if(mio && !v.nomi.some(x => x.id === mio.id && x.pescato)){ try{ localStorage.removeItem('santa-mio'); }catch(e){} }
+  V = v;
+  render();
+}
+
+async function carica(){
+  try{ aggiorna(await api('GET')); }
+  catch(e){ if(!V) toast(e.message); }
+}
+
+/* ============ azioni ============ */
+async function aggiungi(){
+  const input = $('nameInput');
+  // anche più nomi insieme, separati da virgola o a capo
+  const nomi = input.value.split(/[,;\n]+/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if(!nomi.length){ input.focus(); return; }
+  if(busy) return;
+  busy = true;
+  try{
+    const v = await api('POST', { azione: 'aggiungi', nomi });
+    input.value = '';
+    input.focus();
+    if(v.gia && v.gia.length) toast(`${v.gia.join(', ')} c'era già.`);
+    aggiorna(v);
+  }catch(e){ toast(e.message); }
+  finally{ busy = false; render(); }
+}
+
+async function togli(id){
+  if(busy) return;
+  busy = true;
+  try{ aggiorna(await api('POST', { azione: 'togli', id })); }
+  catch(e){ toast(e.message); }
+  finally{ busy = false; render(); }
+}
+
+/* Pesca: prima si tocca il proprio nome, così non si pesca mai sé stessi */
+function chiediChiSei(){
+  if(busy || !V) return;
   closeModal();
   const o = document.createElement('div');
   o.className = 'overlay';
   o.id = 'overlay';
-  o.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  o.innerHTML = `<div class="modal" role="dialog" aria-modal="true">
+    <h3>Chi sei?</h3>
+    <p class="hint">Tocca il tuo nome: dal cappello uscirà quello di un altro.</p>
+    <div class="who">${V.nomi.map(x =>
+      `<button class="btn" data-id="${escapeHtml(x.id)}" ${x.pescato ? 'disabled' : ''}>${escapeHtml(x.nome)}</button>`).join('')}</div>
+    <div class="modal-actions"><button class="btn quiet" id="whoNo">Annulla</button></div>
+  </div>`;
   o.addEventListener('click', e => { if(e.target === o) closeModal(); });
   document.body.appendChild(o);
-}
-function closeModal(){ const o = $('overlay'); if(o) o.remove(); }
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
-function conferma(titolo, testo, si, pericoloso){
-  return new Promise(res => {
-    openModal(`<h3>${titolo}</h3>${testo}
-      <div class="modal-actions">
-        <button class="btn quiet" id="mNo">Annulla</button>
-        <button class="btn ${pericoloso ? 'danger' : ''}" id="mSi">${si}</button>
-      </div>`);
-    $('mNo').onclick = () => { closeModal(); res(false); };
-    $('mSi').onclick = () => { closeModal(); res(true); };
-  });
-}
-async function copia(testo){
-  try{ await navigator.clipboard.writeText(testo); return true; }
-  catch(e){
-    const ta = document.createElement('textarea');
-    ta.value = testo; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    let ok = false; try{ ok = document.execCommand('copy'); }catch(e2){}
-    ta.remove();
-    return ok;
-  }
+  $('whoNo').onclick = closeModal;
+  o.querySelectorAll('.who .btn').forEach(b => b.onclick = () => { closeModal(); pesca(b.dataset.id); });
 }
 
-/* ============ disegno della pagina ============ */
-let modoControlli = null;
-function setControls(modo, html, dopo){
-  if(modo === modoControlli) return;
-  modoControlli = modo;
-  $('controls').innerHTML = html;
-  if(dopo) dopo();
-}
-
-function render(){
-  if(animando) return;
-  const invite = $('hatInvite'), badge = $('countBadge');
-  const inCappello = STATO === 'cappello' && V;
-  $('orgSection').hidden = !(inCappello && V.organizzatore);
-  $('peopleSection').hidden = !inCappello;
-  $('shareSection').hidden = !inCappello;
-
-  if(STATO === 'carico'){
-    invite.textContent = 'Un attimo…';
-    badge.innerHTML = '&nbsp;';
-    setControls('carico', '');
-    renderFooter();
-    return;
-  }
-  if(STATO === 'home'){
-    invite.textContent = 'Mettete i vostri nomi nel cappello e pescate il vostro Secret Santa';
-    badge.innerHTML = '&nbsp;';
-    setControls('home', `
-      <ol class="steps">
-        <li>Crei il cappello e mandi il link agli amici.</li>
-        <li>Ognuno, dal suo telefono, mette il suo nome.</li>
-        <li>Quando ci siete tutti chiudi il cappello: ognuno pesca a chi fare il regalo, e lo vede solo lui.</li>
-      </ol>
-      <button class="btn big" id="creaBtn">Crea un cappello</button>`,
-      () => { $('creaBtn').onclick = crea; });
-    renderFooter();
-    return;
-  }
-  if(STATO === 'sparito'){
-    invite.textContent = 'Questo cappello non esiste';
-    badge.innerHTML = '&nbsp;';
-    setControls('sparito', `
-      <p class="hint" style="text-align:center">Controlla il link, oppure creane uno nuovo.</p>
-      <button class="btn big" id="creaBtn">Crea un cappello</button>`,
-      () => { $('creaBtn').onclick = () => vaiAllaHome(true); });
-    renderFooter();
-    return;
-  }
-
-  // ---- un cappello aperto o chiuso ----
-  const n = V.nomi.length;
-  const pescati = V.nomi.filter(x => x.pescato).length;
-  badge.innerHTML = V.chiuso
-    ? `hanno pescato: <b>${pescati}</b> su <b>${n}</b>`
-    : `nomi nel cappello: <b>${n}</b>`;
-
-  if(!V.chiuso && !V.io){
-    invite.textContent = 'Metti il tuo nome nel cappello';
-    setControls('entra', `
-      <div class="add-row">
-        <input type="text" id="nameInput" maxlength="30" placeholder="Il tuo nome" autocomplete="given-name" enterkeyhint="done">
-        <button class="btn" id="addBtn">Mettilo dentro</button>
-      </div>`,
-      () => {
-        $('addBtn').onclick = entra;
-        $('nameInput').addEventListener('keydown', e => { if(e.key === 'Enter') entra(); });
-      });
-  } else if(!V.chiuso && V.io){
-    invite.textContent = 'Il tuo nome è nel cappello';
-    setControls('dentro:' + V.io.nome + ':' + V.organizzatore, `
-      <p class="me-line">Ci sei come <b>${escapeHtml(V.io.nome)}</b></p>
-      <p class="hint" style="text-align:center">${V.organizzatore
-        ? 'Quando ci sono tutti, chiudi il cappello qui sotto: poi ognuno pesca dal suo telefono.'
-        : 'Quando ci sono tutti, chi ha creato il cappello lo chiude e si pesca. Tieni aperta questa pagina o riaprila dal link.'}</p>
-      <div class="row-center"><button class="btn quiet small" id="outBtn">Togli il mio nome</button></div>`,
-      () => { $('outBtn').onclick = () => togli(V.io.id, true); });
-  } else if(V.chiuso && V.io && !V.io.pescato){
-    invite.textContent = 'Il cappello è chiuso: pesca!';
-    setControls('pesca', `<button class="btn big" id="drawBtn">🎁 Pesca il tuo nome</button>
-      <p class="hint" style="text-align:center">Lo vedrai solo tu.</p>`,
-      () => { $('drawBtn').onclick = pesca; });
-  } else if(V.chiuso && V.io && V.io.pescato){
-    invite.textContent = 'Hai pescato il tuo Secret Santa';
-    setControls('pescato:' + mostraNome + ':' + V.destinatario, `
-      <div class="reveal">
-        <span class="lbl">Farai il regalo a</span>
-        <div class="biglietto ${mostraNome ? '' : 'coperto'}" id="destName">${escapeHtml(mostraNome ? V.destinatario : 'Segreto!!')}</div>
-        <button class="btn ghost small" id="peekBtn">${mostraNome ? 'Nascondi' : 'Mostra'}</button>
-      </div>`,
-      () => { $('peekBtn').onclick = () => { mostraNome = !mostraNome; render(); }; });
-  } else {
-    invite.textContent = 'Il cappello è chiuso';
-    setControls('fuori', `<p class="hint" style="text-align:center">Il tuo nome non è tra quelli pescati.
-      Se dovevi esserci, chiedi a chi ha creato il cappello di riaprirlo.</p>`);
-  }
-
-  renderOrg(n, pescati);
-  renderChips();
-  $('shareLink').textContent = linkCappello();
-  $('shareText').textContent = V.chiuso
-    ? 'Chi non ha ancora pescato torna qui da questo link.'
-    : 'Manda questo link nel gruppo: ognuno mette il suo nome dal suo telefono.';
-  renderFooter();
-}
-
-let modoOrg = null;
-function renderOrg(n, pescati){
-  if(!V.organizzatore) { modoOrg = null; return; }
-  const modo = (V.chiuso ? 'chiuso:' + pescati : 'aperto:' + n) + ':' + n;
-  if(modo === modoOrg) return;
-  modoOrg = modo;
-  const card = $('orgCard');
-  if(!V.chiuso){
-    const pochi = n < 3;
-    card.innerHTML = `
-      <p class="hint" style="margin-bottom:12px">Quando ci sono tutti, chiudi il cappello: da lì nessuno può più entrare e ognuno pesca dal suo telefono. Nessuno, neanche tu, vede gli abbinamenti degli altri.</p>
-      <button class="btn big" id="closeBtn" ${pochi ? 'disabled' : ''}>Chiudi il cappello</button>
-      ${pochi ? '<p class="hint" style="text-align:center;margin-top:8px">Servono almeno 3 nomi.</p>' : ''}`;
-    $('closeBtn').onclick = chiudi;
-  } else {
-    card.innerHTML = `
-      <p class="hint" style="margin-bottom:12px">${pescati} su ${n} hanno già pescato. Se manca qualcuno o c'è un nome sbagliato, puoi riaprire il cappello: gli abbinamenti si cancellano e alla chiusura si rifanno da capo.</p>
-      <div class="row-center"><button class="btn danger small" id="reopenBtn">Riapri il cappello</button></div>`;
-    $('reopenBtn').onclick = riapri;
-  }
-}
-
-function renderChips(){
-  const box = $('chips');
-  if(!V.nomi.length){ box.innerHTML = '<p class="hint">Ancora nessun nome.</p>'; return; }
-  const puoTogliere = V.organizzatore && !V.chiuso;
-  box.innerHTML = V.nomi.map(x => {
-    const mio = V.io && V.io.id === x.id;
-    return `<span class="chip ${mio ? 'mine' : ''}">
-      <span class="nm">${escapeHtml(x.nome)}</span>
-      ${V.chiuso && x.pescato ? '<span class="ok" title="Ha pescato">✓</span>' : ''}
-      ${puoTogliere ? `<button class="x" data-id="${escapeHtml(x.id)}" aria-label="Togli ${escapeHtml(x.nome)}">×</button>` : ''}
-    </span>`;
-  }).join('');
-  box.querySelectorAll('.x').forEach(b => b.onclick = () => togli(b.dataset.id, false));
-}
-
-let modoFooter = null;
-function renderFooter(){
-  const modo = STATO + ':' + !!(V && V.io && STATO === 'cappello');
-  if(modo === modoFooter) return;
-  modoFooter = modo;
-  const f = $('footer');
-  let html = '';
-  if(STATO === 'cappello' && V && V.io){
-    html += `<p class="hint">Cambi telefono o browser? Apri da lì il tuo link personale.
-      Non mandarlo nel gruppo: chi lo apre diventa te.</p>
-      <button class="linklike" id="personalBtn">Copia il tuo link personale</button>`;
-  }
-  if(STATO === 'cappello'){
-    html += `<button class="linklike" id="newBtn">Crea un altro cappello</button>`;
-  }
-  f.innerHTML = html;
-  if($('personalBtn')) $('personalBtn').onclick = async () =>
-    toast(await copia(linkPersonale()) ? 'Link personale copiato: aprilo sull\'altro telefono.' : 'Non riesco a copiarlo.');
-  if($('newBtn')) $('newBtn').onclick = () => vaiAllaHome(true);
-}
-
-/* ============ azioni ============ */
-function aggiorna(v){
-  // i nomi arrivati da altri telefoni cadono nel cappello
-  const ids = new Set(v.nomi.map(x => x.id));
-  if(conosciuti && !v.chiuso){
-    const nuovi = v.nomi.filter(x => !conosciuti.has(x.id)).slice(0, 4);
-    nuovi.forEach((x, i) => setTimeout(() => hatDrop(x.nome), i * 700));
-  }
-  conosciuti = ids;
-  if(V && !V.chiuso && v.chiuso) hatGulp();
-  V = v;
-  STATO = 'cappello';
-  render();
-}
-
-async function crea(){
-  if(busy) return;
-  busy = true;
-  const chiave = chiaveTelefono();
-  try{
-    const v = await api('POST', { azione: 'crea' }, chiave);
-    CODE = v.c;
-    scrivi('santa-chiave:' + CODE, chiave);
-    history.replaceState(null, '', location.pathname + '?c=' + CODE);
-    conosciuti = new Set();
-    aggiorna(v);
-    avviaGiro();
-    toast('Cappello creato: mettici il tuo nome e manda il link agli amici.');
-    setTimeout(() => { const i = $('nameInput'); if(i) i.focus(); }, 300);
-  }catch(e){ toast(e.message); }
-  finally{ busy = false; }
-}
-
-async function entra(){
-  const input = $('nameInput');
-  const nome = input.value.replace(/\s+/g, ' ').trim();
-  if(!nome){ toast('Scrivi il tuo nome.'); input.focus(); return; }
-  if(busy) return;
-  busy = true;
-  $('addBtn').disabled = true;
-  try{
-    const v = await api('POST', { azione: 'entra', c: CODE, nome });
-    if(conosciuti && v.io) conosciuti.add(v.io.id);   // il proprio nome cade una volta sola
-    input.blur();
-    hatDrop(v.io ? v.io.nome : nome);
-    aggiorna(v);
-  }catch(e){
-    toast(e.message);
-    const b = $('addBtn'); if(b) b.disabled = false;
-  }
-  finally{ busy = false; }
-}
-
-async function togli(id, mio){
-  const x = V.nomi.find(n => n.id === id);
-  if(!x) return;
-  const ok = await conferma(mio ? 'Togliere il tuo nome?' : 'Togliere questo nome?',
-    `<p>${mio ? 'Il tuo nome esce dal cappello. Puoi rimetterlo quando vuoi, finché il cappello è aperto.'
-              : `<b>${escapeHtml(x.nome)}</b> esce dal cappello. Potrà rimettersi quando vuole, finché il cappello è aperto.`}</p>`,
-    'Togli', true);
-  if(!ok || busy) return;
-  busy = true;
-  try{ aggiorna(await api('POST', { azione: 'togli', c: CODE, id })); }
-  catch(e){ toast(e.message); }
-  finally{ busy = false; }
-}
-
-async function chiudi(){
-  const nomi = V.nomi.slice();
-  const ok = await conferma('Chiudere il cappello?',
-    `<p>Si pesca tra questi ${nomi.length} nomi:</p>
-     <div class="chips">${nomi.map(x => `<span class="chip"><span class="nm">${escapeHtml(x.nome)}</span></span>`).join('')}</div>
-     <p class="hint">Da lì nessuno può più entrare, e ognuno pesca dal suo telefono.</p>`,
-    'Chiudi e si pesca');
-  if(!ok || busy) return;
-  busy = true;
-  hatRumble(true);
-  try{
-    const v = await api('POST', { azione: 'chiudi', c: CODE, ids: nomi.map(x => x.id) });
-    hatRumble(false);
-    aggiorna(v);
-    toast('Cappello chiuso: ora ognuno pesca il suo nome.');
-  }catch(e){
-    hatRumble(false);
-    toast(e.message);
-    caricaVista();
-  }
-  finally{ busy = false; }
-}
-
-async function riapri(){
-  const pescati = V.nomi.filter(x => x.pescato).length;
-  const ok = await conferma('Riaprire il cappello?',
-    `<p>Gli abbinamenti si cancellano.${pescati
-      ? ` ${pescati === 1 ? 'Chi ha già pescato dovrà' : `I ${pescati} che hanno già pescato dovranno`} ripescare dopo la nuova chiusura, e può uscire un altro nome.`
-      : ''}</p>`,
-    'Riapri', true);
-  if(!ok || busy) return;
-  busy = true;
-  try{
-    mostraNome = false;
-    aggiorna(await api('POST', { azione: 'riapri', c: CODE }));
-    toast('Cappello riaperto.');
-  }catch(e){ toast(e.message); }
-  finally{ busy = false; }
-}
-
-async function pesca(){
+async function pesca(id){
   if(busy) return;
   busy = true;
   $('drawBtn').disabled = true;
   hatRumble(true);
   try{
-    const v = await api('POST', { azione: 'pesca', c: CODE });
+    const v = await api('POST', { azione: 'pesca', id });
     hatRumble(false);
-    const nome = v.destinatario || '';
+    salvaMio({ id, destinatario: v.destinatario });
     animando = true;
     if($('scene').scrollIntoView) $('scene').scrollIntoView({behavior:'smooth', block:'center'});
-    hatRise(nome);
+    hatRise(v.destinatario);
     setTimeout(() => {
       clearHatFx();
       animando = false;
-      mostraNome = true;
       aggiorna(v);
-      openModal(`<h3>🎁 Il tuo Secret Santa</h3>
-        <div class="reveal"><span class="lbl">Farai il regalo a</span>
-          <div class="biglietto">${escapeHtml(nome)}</div></div>
-        <p class="hint">Acqua in bocca! Puoi rivederlo quando vuoi da questa pagina.</p>
-        <div class="modal-actions"><button class="btn" id="okReveal">Ok</button></div>`);
-      $('okReveal').onclick = closeModal;
-    }, riseTotal());
+    }, CALM ? 0 : RISE_MS + RISE_READ);
   }catch(e){
     hatRumble(false);
     toast(e.message);
-    const b = $('drawBtn'); if(b) b.disabled = false;
-    caricaVista();
+    carica();
   }
-  finally{ busy = false; }
+  finally{ busy = false; render(); }
 }
 
-async function caricaVista(){
-  if(!CODE) return;
-  try{ aggiorna(await api('GET')); }
-  catch(e){
-    if(e.status === 404 || e.status === 400){ STATO = 'sparito'; V = null; render(); fermaGiro(); }
-    else if(STATO === 'carico'){ toast(e.message); }
-  }
-}
+$('addBtn').onclick = aggiungi;
+$('nameInput').addEventListener('keydown', e => { if(e.key === 'Enter') aggiungi(); });
+$('drawBtn').onclick = chiediChiSei;
 
 /* il cappello si aggiorna da solo mentre la pagina è aperta */
-let giro = null;
-function avviaGiro(){
-  fermaGiro();
-  giro = setInterval(() => {
-    if(document.visibilityState === 'visible' && !busy && !animando && CODE && STATO === 'cappello') caricaVista();
-  }, 4000);
-}
-function fermaGiro(){ if(giro){ clearInterval(giro); giro = null; } }
-document.addEventListener('visibilitychange', () => {
-  if(document.visibilityState === 'visible' && STATO === 'cappello' && !busy && !animando) caricaVista();
-});
+setInterval(() => { if(document.visibilityState === 'visible' && !busy && !animando) carica(); }, 4000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !busy && !animando) carica(); });
 
-function vaiAllaHome(pulisci){
-  fermaGiro();
-  CODE = null; V = null; conosciuti = null; mostraNome = false;
-  if(pulisci) history.pushState(null, '', location.pathname);
-  STATO = 'home';
-  render();
-}
-$('title').onclick = () => { if(STATO !== 'home') vaiAllaHome(true); };
-window.addEventListener('popstate', () => location.reload());
-
-$('copyBtn').onclick = async () =>
-  toast(await copia(linkCappello()) ? 'Link copiato: incollalo nel gruppo.' : 'Non riesco a copiarlo: tieni premuto sul link.');
-if(navigator.share){
-  $('shareBtn').hidden = false;
-  $('shareBtn').onclick = () => navigator.share({
-    title: 'Il cappello di Natale',
-    text: 'Metti il tuo nome nel cappello per il Secret Santa 🎅',
-    url: linkCappello()
-  }).catch(() => {});
-}
-
-/* ============ neve ============ */
+/* neve */
 (function(){
   if(CALM) return;
   const s = $('snow');
@@ -946,9 +515,7 @@ if(navigator.share){
   }
 })();
 
-/* ============ avvio ============ */
-if(CODE){ STATO = 'carico'; render(); caricaVista(); avviaGiro(); }
-else { STATO = 'home'; render(); }
+carica();
 </script>
 </body>
 </html>
