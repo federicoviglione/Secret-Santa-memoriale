@@ -1,10 +1,5 @@
+# main non si pubblica: la build si ferma apposta (una build fallita non consuma crediti).
+# Il sito vero sta nel ramo "anteprima" e si vede nelle anteprime di Netlify.
 [build]
 publish = "."
-
-[functions]
-directory = "."
-
-[[redirects]]
-from = "/api/santa"
-to = "/.netlify/functions/santa"
-status = 200
+command = "echo 'main non si pubblica: il sito sta nel ramo anteprima'; exit 1"
